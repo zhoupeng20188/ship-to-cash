@@ -57,7 +57,7 @@ Check the fee base too. If a provider charges 5% on a $24 tax-inclusive total ra
 
 A hosted checkout may collect payment while your application still needs to create an account, grant access, or synchronize a subscription. For a one-off file, provider-hosted downloads may be enough. For custom access, use verified events, idempotent writes, and persistent entitlements.
 
-The [static Astro checkout guide](/payments/lemon-squeezy-checkout-astro-static-site/) separates the buy link from webhook handling. The [delivery checklist](/payments/send-download-link-after-payment-no-backend/) covers private files, link expiry, and duplicate events.
+The [static Astro checkout guide](/payments/lemon-squeezy-checkout-astro-static-site/) separates the buy link from webhook handling. The [delivery checklist](/payments/send-download-link-after-payment-no-backend/) covers private files, link expiry, and duplicate events. Whether included fulfillment survives a platform change is a contract question — [the Lemon Squeezy wind-down shows what moves and what does not](/payments/lemon-squeezy-shutdown-license-keys/).
 
 ## Record the decision
 

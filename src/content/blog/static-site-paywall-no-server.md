@@ -161,4 +161,4 @@ One more boundary: a gate controls who is served the bytes, not what they do wit
 4. Write entitlements from a verified webhook, keyed on the session ID, and re-read them on every gated request.
 5. Run the six checks with JavaScript disabled and a fresh browser profile.
 
-Then stop building. The next decision is whether anyone will pay for the thing behind the gate, which is [where the first buyers come from](/monetize/get-first-customers-developer-template/), not another config flag.
+Then stop building. The next decision is whether anyone will pay for the thing behind the gate, which is [where the first buyers come from](/monetize/get-first-customers-developer-template/), not another config flag. One external deadline can move this work forward: [what the Lemon Squeezy shutdown does to fulfillment](/payments/lemon-squeezy-shutdown-license-keys/) is a separate question from whether a page can gate itself.
