@@ -90,7 +90,7 @@ From [the buy button embed guide](https://docs.stripe.com/payment-links/buy-butt
 - `client-reference-id` is the hyphenated twin of the URL parameter, with the same 200-character limit; `customer-email` prefills an address the buyer cannot then edit.
 - Rendering requires a website domain: the [buy button guide](https://docs.stripe.com/payment-links/buy-button) says a `file://` URL will not render it, so serve the built page over `localhost`. Stripe lists `script-src` and `frame-src` for `https://js.stripe.com` among its CSP requirements. The docs do not describe how a missing directive surfaces in the browser, so check your own console rather than assuming a particular symptom.
 
-Once the custom element is defined, later DOM additions can be upgraded, so a View Transitions swap generally needs no explicit rebind. Verify that by navigating between two pages in your build; if it fails, load the script once in a layout that survives navigation.
+Once the custom element is defined, later DOM additions can be upgraded, so a View Transitions swap generally needs no explicit rebind. Verify that by navigating between two pages in your build; if it fails, load the script once in a layout that survives navigation. The reason custom elements need no rebind while bundled scripts do is explained in [why an Astro script stops running after navigation](/monetize/astro-view-transitions-script-not-running/) — adding a redundant listener here is a reliable way to get double bindings.
 
 ## Route 3: Checkout Sessions, where a server is required
 

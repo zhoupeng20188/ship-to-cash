@@ -78,6 +78,8 @@ A content blocker or restrictive Content Security Policy can block requests even
 
 This site's shared layout does not use Astro's `ClientRouter`. Ordinary links perform a page navigation. If your project enables [Astro view transitions](https://docs.astro.build/en/guides/view-transitions/), test direct page loads and navigation between pages separately. Do not repeatedly inject duplicate loaders to force ads to appear. Keep manual-unit lifecycle code consistent with Google's integration requirements.
 
+The general rule behind a disappearing loader — which scripts survive a swap and which `astro:page-load` rebinds — is covered in [why an Astro script stops running after navigation](/monetize/astro-view-transitions-script-not-running/). An AdSense loader is one case; a checkout button or an analytics beacon follows a different rule.
+
 ## Review state comes before impressions
 
 If the site is rejected for low value content, use the [content audit](/monetize/adsense-low-value-content-rejected/) before treating blank placements as a JavaScript defect. Google's [readiness guidance](https://support.google.com/adsense/answer/12176698?hl=en) covers connection, access, content, and review separately.

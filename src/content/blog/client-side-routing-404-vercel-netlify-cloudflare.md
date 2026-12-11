@@ -130,6 +130,8 @@ If your site is plain Astro with the default static output, you can close this t
 
 These fallback rules address client-side SPA routing. ShipToCash uses Astro’s static output, so its content routes are generated as HTML files. A missing generated route should be fixed in the route definitions or build, rather than hidden behind an SPA fallback.
 
+Worth keeping separate: a 404 on refresh is a host-routing problem, while a button that works on first load and dies after a click is a script-lifecycle problem. If a link resolves fine but its page's scripts stop firing, that second case is the one covered in [why an Astro script stops running after navigation](/monetize/astro-view-transitions-script-not-running/).
+
 ## The 60-second checklist
 
 Before you redeploy, confirm:

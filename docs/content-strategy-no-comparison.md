@@ -611,3 +611,45 @@ BreadcrumbList（Home > Tools > 工具页）+ **WebApplication**（含 `offers: 
 2. **卖家侧 license 自助门户**（10-28 #10 唯一可写角度）：词量小，P2。
 3. **Track A 仍是 ROI 最高的动作**：改 8 篇有展示低 CTR 的标题（traffic-breakout-plan §1.2），收益仍高于第 35 篇。
 
+---
+
+## §4.19 选题日 SERP 实测（2026-12-11，9 个候选，未定稿）
+
+站点状态：38 篇（deploy 16 / payments 13 / monetize 6 / tools 1）。按 §4.8/§4.9/§4.18 结构提醒优先非 deploy、非 LS。数据源为通用实时检索（非纯 Google），按 §4.11 判「软不软」看专属缺口，不数 UGC。
+
+| # | 候选词 | 前 5 实际构成 | 判定 |
+|---|---|---|---|
+| 1 | astro view transitions script not running after navigation | kon-carol 个人博客 + CSDN ×2 + php.cn + linpolly = **5/5 中文站，英文原创 0** | **可打（本轮最软）** |
+| 2 | astro view transitions form submission / data-astro-reload | 与 #1 同批中文站，各讲 head/body、cleanup、表单 data-astro-reload | 并入 #1，不单开 |
+| 3 | "is:inline" astro script not running | 同 #1，全部中文站 | 并入 #1 |
+| 4 | vibe coded app security vulnerabilities checklist | vibecoded.ca + Forbes（DR 极高）+ sniffpup（扫描器厂商）+ saascity + agenticmakers = **大站/厂商 5/5** | ❌ 判死 |
+| 5 | stripe chargeback dispute digital product seller | Stripe 官方 ×3（guides + docs + support）+ 10100 中文跨境站 = **官方通吃** | ❌ 判死 |
+| 6 | astro static site paywall without backend | **第 1 位是本站自己**（已发 `static-site-paywall-no-server`） | ⏭ 已发，跳过 |
+| 7 | google search console verify astro static site | Google 官方 FAQ + errsolved + trendyapayzeka + blogways + billionideas = **官方 1 + 个人一手 3–4** | 边缘可打（词量偏低） |
+| 8 | digital product license key self service portal | Medusa + deliciousdesign + elitelicenser + filerise + leaderphabrix = **厂商/产品文档 5/5** | ❌ 判死（§2） |
+| 9 | cloudflare turnstile astro static site form | CF 官方 ×2 + astrowebtheme 商业页 + joost.blog 个人一手 + dev.to 个人一手 = 官方 2/5 + 一手 2/5 | 边缘可打（需 lab，词量小） |
+
+### 上线首选：#1 Astro View Transitions 脚本失效（机制层）
+
+- **判据打分（§3 修正）**：前 5 全低 DR 中文站 +3；各讲各的无单一通吃页 +3；多步骤 +2；实施意图 +2；词量中上 +2 → **约 10–12 分，全池最高**。
+- **英文原创为 0**：三次不同 query 前 5 全是中文站（含 CSDN 镜像、繁中、php.cn），英文市场没有一篇机制层完整答案。
+- **站内查重（grep 4 篇）**：`astro:page-load` / `data-astro-rerun` / `is:inline` 出现在 CF Analytics（9 次）/ AdSense（5）/ Lemon Checkout（8）/ Stripe Payment Link（4），但**全部是具体产品的一行 rebind**，没有一篇讲机制本身：bundled 脚本为何只跑一次、`<head>` vs `<body>` 待遇、`data-astro-rerun` 何时失效、cleanup 防重复绑定、表单 `data-astro-reload`。
+- **内耗边界**：新文只讲**机制层**（为何失效 + 四种修法的选择表），4 篇作为下游案例内链过来，不重讲 Lemon.js Refresh / AdSense loader / Stripe custom element 的应用层代码。
+- **枢纽价值**：CF Analytics 文已写"three examples on this site use astro:page-load"，新文正好做这篇反向引用的上游枢纽。
+- **分类建议**：归 monetize（与 CF Analytics 姊妹，服务"让广告/收款脚本正常工作"），或 deploy（Astro 站点行为）。待定，向用户确认。
+
+### 备选（用户未选时按序）
+1. #7 GSC 验证 Astro 静态站：站主本人有 GSC 复盘一手数据（§7），但流量上限低，词偏操作。
+2. #9 Turnstile + Astro 表单防垃圾：有 lab 环境可实测，但官方占位重、词量小。
+
+### 判死记录（供 later 复用）
+- vibe coding 安全清单：Forbes + 扫描器厂商已占位，且无一手安全资质 → E-E-A-T 否决。
+- Stripe chargeback：Stripe 官方三页通吃，符合 §2。
+- license 自助门户：全厂商/产品文档，符合 §2。
+- GSC verify / Turnstile：官方占 1–2 席，非零口但需靠一手差异化。
+
+### 记录时的待确认项
+- 本轮只出方向，**未定稿未写文**；用户选定后再补交付回顾。
+
+---
+

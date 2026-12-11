@@ -75,7 +75,7 @@ The overlay keeps the checkout interaction on the current page; a plain hosted l
 
 If you use View Transitions — and if you're on Astro 3+, you probably do — the button will work on the first page you land on and then mysteriously stop working after you navigate.
 
-The reason: Lemon.js binds its click listeners once, at load. View Transitions swap the DOM without a full page load, so the script never re-runs, and any buy button on the new page has no listener attached.
+The reason: Lemon.js binds its click listeners once, at load. View Transitions swap the DOM without a full page load, so the script never re-runs, and any buy button on the new page has no listener attached. For the mechanism behind this — why a bundled script runs once, and how the four candidate fixes differ — see [why an Astro script stops running after navigation](/monetize/astro-view-transitions-script-not-running/).
 
 The fix is one line, using the lifecycle event Astro fires after every swap:
 
