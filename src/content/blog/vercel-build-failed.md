@@ -184,7 +184,7 @@ A successful clean install and build narrow the remaining differences to deploym
 
 ## Next steps
 
-Once the build succeeds, check the deployed page and [connect the custom domain](/deploy/vercel-custom-domain-setup/). If the host is a poor fit for the app’s output or commercial use, use the [hosting checklist](/deploy/vercel-vs-netlify-vs-cloudflare-pages/).
+Once the build succeeds, check the deployed page and [connect the custom domain](/deploy/vercel-custom-domain-setup/). If the build is green but only your pictures are missing, the failure is a path, not a build — [Astro images that 404 after deploy](/deploy/astro-images-not-loading-after-deploy/) walks through the `base` and `imageService` settings. If the host is a poor fit for the app’s output or commercial use, use the [hosting checklist](/deploy/vercel-vs-netlify-vs-cloudflare-pages/).
 
 And when the deploy has stayed green for a week, the next wall stops being technical. Usually the reason you wanted this thing deployed is to charge for it, and that turns out to be [taking money without a Stripe account](/payments/getting-paid-without-stripe-kofi-paypal/) — fees, payouts, and the parts nobody explains up front.
 

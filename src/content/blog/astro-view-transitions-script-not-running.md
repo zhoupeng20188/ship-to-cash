@@ -156,6 +156,8 @@ Two lookalikes are worth ruling out before you edit lifecycle code.
 
 **A client-side route that 404s on refresh.** If a deep link fails on a full load but works after navigation, the issue is host routing, not script execution. Static hosts need a rewrite rule; that is a separate fix, covered in [client-side routing 404s on Vercel and Netlify](/deploy/client-side-routing-404-vercel-netlify-cloudflare/).
 
+**An asset that 404s after deploy, not a script that stopped.** If the console shows a missing `/_astro/name.hash.webp`, the file is not stale — its emitted path is wrong. That is a build-output problem, not a navigation lifecycle one; the [image path walkthrough](/deploy/astro-images-not-loading-after-deploy/) covers how `base` and public-asset strings diverge from the pipeline.
+
 **An analytics beacon that is missing, not stale.** If a counter works once and never increments, check the served HTML before reaching for `astro:page-load`. [Cloudflare Web Analytics on Astro](/monetize/cloudflare-web-analytics-not-tracking-astro/) can report zero page views because the beacon was never injected, and duplicating a beacon to "fix" navigation is a documented cause of inflated counts. The same distinction applies to [ad scripts on Astro](/monetize/google-adsense-on-astro/): one loader in the shared layout, then a lifecycle check for navigation.
 
 ## How to verify it in your own build

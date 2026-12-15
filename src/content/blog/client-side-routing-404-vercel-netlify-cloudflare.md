@@ -146,7 +146,7 @@ Do those, and a refresh on any sub-page returns `200` with your app intact.
 
 ## Next steps
 
-With routing solid, the deploy is actually done — the boring part is behind you. If deep links were 404ing because the build never produced files, the [build-failed walkthrough covers output directories and build commands](/deploy/vercel-build-failed/). And once the site is stable, the usual next milestone is a custom domain — here's [how to point a domain at Vercel](/deploy/vercel-custom-domain-setup/) when you're ready, or [whether transferring a domain is even worth it](/deploy/transfer-domain-to-vercel/) before you commit.
+With routing solid, the deploy is actually done — the boring part is behind you. If deep links were 404ing because the build never produced files, the [build-failed walkthrough covers output directories and build commands](/deploy/vercel-build-failed/). If the 404s are for asset URLs like `/_astro/name.hash.webp` rather than for pages, that is a different path problem — see [images that load in dev but 404 after deploy](/deploy/astro-images-not-loading-after-deploy/). And once the site is stable, the usual next milestone is a custom domain — here's [how to point a domain at Vercel](/deploy/vercel-custom-domain-setup/) when you're ready, or [whether transferring a domain is even worth it](/deploy/transfer-domain-to-vercel/) before you commit.
 
 ## Official references
 
