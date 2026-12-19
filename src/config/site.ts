@@ -4,6 +4,7 @@ export const SITE = {
     "Step-by-step guides for vibe coders: deploy your app, set up payments, check delivery, and understand operating costs.",
   url: "https://shiptocash.com",
   author: "Peng Zhou",
+  email: "foreverzhy1252@gmail.com",
   github: "https://github.com/zhoupeng20188",
   avatar: "/avatar-256.jpg",
   lang: "en",

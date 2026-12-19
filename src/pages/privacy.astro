@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
 ---
 
 <BaseLayout title="Privacy Policy | ShipToCash">
@@ -52,7 +53,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <h2>Contact</h2>
     <p>
-      Questions about this policy: reach me on
+      Questions about this policy: email
+      <a
+        href={`mailto:${SITE.email}`}
+        class="text-brand-600 hover:text-brand-700 underline">{SITE.email}</a>,
+      reach me on
       <a
         href="https://github.com/zhoupeng20188"
         target="_blank"

@@ -9,7 +9,11 @@ import { SITE } from '../config/site';
     <div class="prose">
       <p>
         Questions, corrections, or a topic you'd like us to cover?
-        The fastest way to reach me is on
+        The fastest way to reach me is by email at
+        <a
+          href={`mailto:${SITE.email}`}
+          class="text-brand-600 hover:text-brand-700 underline">{SITE.email}</a>.
+        You can also find me on
         <a
           href={SITE.github}
           target="_blank"
@@ -24,7 +28,11 @@ import { SITE } from '../config/site';
       </p>
       <h2>Corrections and privacy requests</h2>
       <p>
-        This site is maintained by Peng Zhou. Use the contact options on the linked
+        This site is maintained by Peng Zhou. Email
+        <a
+          href={`mailto:${SITE.email}`}
+          class="text-brand-600 hover:text-brand-700 underline">{SITE.email}</a>
+        or use the contact options on the linked
         GitHub profile for content corrections or privacy questions. Public GitHub
         messages are visible to others; do not post private account details there.
       </p>
