@@ -99,7 +99,7 @@ The second cause is running a redirect in *both* places:
 - In **Cloudflare**: **Rules → Redirect Rules** (or Page Rules) sending `www` → apex, or apex → `www`.
 - In **Vercel**: the **Domains** panel, where you pick which version is primary and Vercel redirects the other.
 
-Inspect the entire redirect chain. Avoid opposing apex-to-www and www-to-apex rules on different systems. Assign the canonical-host redirect to one place and verify it with curl.
+Inspect the entire redirect chain. Avoid opposing apex-to-www and www-to-apex rules on different systems. Assign the canonical-host redirect to one place and verify it with curl. If the chain lives in Cloudflare Workers static assets, a `_redirects` rule whose destination matches its own source can loop the same way — [the Workers `_redirects` guide](/deploy/cloudflare-workers-redirects-not-working/) covers rule order, matching, and loops.
 
 <a id="stuck-pending"></a>
 ## Stuck pending: "Invalid Configuration" or "Pending Verification"

@@ -202,4 +202,4 @@ Image URLs also change between Astro releases. Re-run the lab table against your
 6. Await `getImage()` and make `og:image` absolute.
 7. Request the emitted path with `curl -I` against the real domain, in a clean browser profile.
 
-A broken image after deploy is rarely a broken image. It is a valid file at an invalid address, and the built HTML tells you both addresses if you look at it.
+A broken image after deploy is rarely a broken image. It is a valid file at an invalid address, and the built HTML tells you both addresses if you look at it. The same "check what the build actually emitted" habit applies to redirect files: on Cloudflare Workers, [a `_redirects` file can copy cleanly and still lose rules by line order](/deploy/cloudflare-workers-redirects-not-working/) without any build error.

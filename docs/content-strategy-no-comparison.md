@@ -653,3 +653,42 @@ BreadcrumbList（Home > Tools > 工具页）+ **WebApplication**（含 `offers: 
 
 ---
 
+## §4.20 选题日 SERP 实测（2026-12-19，15 个候选）
+
+站点状态：38 篇（deploy 17 / payments 14 / monetize 7）。按结构提醒优先非 deploy，但 A 方向因数据最强仍列为头号推荐。数据源为通用实时检索（非纯 Google），按 §4.11 判「软不软」看专属缺口。
+
+| # | 候选词 | 前 5 实际构成 | 判定 |
+|---|---|---|---|
+| A | cloudflare workers static assets _redirects not working | GitHub workers-sdk#14694（2026-07 源码级根因）+ EdgeBlog AGENTS.md 实证 + dev.to（Free plan 静默截断）+ gitcode 避坑文 + CF changelog + CF 官方文档 | **可打（本轮最强）** |
+| B | vercel web analytics not working / astro zero page views | GitHub issue#2969（SRI 哈希过期）+ Vercel Community + SO + PR#433（CSP）+ lookoutstats 排查页 + 个人博客（Astro 接入）+ Vercel 官方文档 | **可打（monetize）** |
+| C | cloudflare turnstile astro form | lobehub skill 页 + GitHub skill 文件 + CF 产品页 + 中文博客 + mecanik.dev + sadcat.app（通用 Turnstile 教程）；**Astro 专属 0** | 边缘可打（遗留，需 lab，词量小） |
+| 1 | google search console crawled currently not indexed | getpercy/stackmane/passieon/benryan/seoexpert（SEO 工具站+博客 5/5） | ❌ 偏题（通用 SEO 词，非 deploy/payments） |
+| 2 | google search console sitemap could not be read | Google 官方支持论坛 ×4 + 中文社区指南 | ❌ 官方论坛占位，且答案多为「等」 |
+| 3 | google search console request indexing not working | Google 官方支持论坛 + Google Developers FAQ ×2 + 社区指南 | ❌ 官方通吃 |
+| 4 | google analytics 4 astro view transitions not tracking | garrettdigital / mert.gg / dblscanner / joshwp / missinglinkz / monoid（6/6 个人博客已覆盖） | ❌ 竞争高 + 与站内 view-transitions 枢纽文内耗 |
+| 5 | astro PUBLIC_ environment variable not working | Astro 官方文档 + 中文镜像 + SO ×2 + eslint 规则页 | ❌ 官方通吃 + 与站内 2 篇 env vars 文内耗 |
+| 6 | astro sitemap not including all pages | Astro 官方文档 ×4（含中文镜像）+ scaplet 工具页 | ❌ 官方通吃 |
+| 7 | astro custom 404 page not working cloudflare pages | Astro 中文文档 + GitHub astro#18230（v7.4-beta 局部化 404 返回 200）+ CF Community + SO | 边缘（并入 A 的 404 章节，不单开） |
+| 8 | cloudflare workers static assets 404 page not working | CF 官方文档（Static Assets / migrate-from-pages 全覆盖 not_found_handling） | 官方通吃，但可作 A 的一个章节 |
+| 9 | vercel web analytics not working after deploy script | 同 B（GitHub#2969 + Community + SO + PR#433） | 并入 B |
+| 10 | astro contact form spam static site no backend protection | 无结果 | 数据不足 |
+
+### 本轮结论
+
+- **A（Workers static assets `_redirects` 静默失效）最强**：workers-sdk#14694（2026-07-14，open）给出源码级根因——`parseRedirects.ts` 在遇到第一条 splat/placeholder 后，后面所有规则（含精确路径）都计入 100 条动态预算，超限即 `break` 丢弃文件尾部且 deploy 零警告；文档写「2000 static + 100 dynamic」只有整文件 static-first 才成立。叠加：`run_worker_first = true` 时 `_headers`/`_redirects` 不生效（EdgeBlog 实证）；Free plan 静默截断（dev.to 实证 ~100–190 条）；双斜杠 bug（CF changelog 2025-08）；`not_found_handling` 需显式设置（Pages 自动探测、Workers 必须手动）。
+- **站内一手优势**：shiptocash 自己就是 Workers static assets（`wrangler.jsonc` assets.directory=./dist），`public/_redirects` 已有一条真实规则，且当前无 404.astro、未设 not_found_handling —— 可在自家部署/lab 上实测。
+- **⚠️ 内耗边界**：`client-side-routing-404-vercel-netlify-cloudflare.md` 已讲 SPA fallback 的 `/* /index.html 200` 基础用法；新文必须按症状切分——那篇是「刷新子路由 404」，A 是「重定向规则写了却完全不生效 / 静默被丢弃」。
+- **B（Vercel Web Analytics 零数据 on Astro）**：monetize 簇，与 CF Analytics 文成姊妹篇；差异化在 Vercel 平台专属机制：dashboard 启用后需重新部署、static Astro 需 `@astrojs/vercel` adapter + `webAnalytics:{enabled:true}`、`inject()` 必须写在 script 标签内、CSP 需放行 `vitals.vercel-insights.com`、手工 `<script>` 钉 SRI 哈希会随 Vercel 更新失效（GitHub#2969, 2026-10）、反代需转发 `/_vercel/insights/*`、Hobby 5 万事件/月上限。⚠️ 与 CF Analytics 文有结构相似风险，需严格按「Vercel 平台机制」切分。
+- **C（Turnstile + Astro 表单）**：12-11 遗留，SERP 本轮更散（skill 页/中文博客/通用教程），Astro 专属仍为 0；但词量小 + 需 lab（Pages Function/Worker 验签 + View Transitions 重渲染）。
+- 本轮只出方向，**未定稿未写文**；用户选定后再写。
+
+### 交付回顾（2026-12-19，用户选 A）
+
+- 新文：`src/content/blog/cloudflare-workers-redirects-not-working.md`（deploy 簇，slug `cloudflare-workers-redirects-not-working`，title 61 / desc 149 / 正文 2295 词 / FAQ 8 条）。
+- 角度：6 个成因按症状排序，Cause 1 用 lab 数据讲 order-dependent 100 动态预算；runtime 部分（run_worker_first、not_found_handling、`_redirects` 本身不对外提供）依据官方文档与 issue，明确标注非本地实测。
+- Lab：`shiptocash-verification-labs/workers-redirects-lab/`（commit `e9e6e00`）。从 Wrangler 4.86.0 产物逐字抽取 `parseRedirects`（cli.js 行 62113–62475，SHA-256 `71ffe53e…`），6/6 场景通过：splat/placeholder 居首 + 100 条 exact → 只保留 100 条（最后 1 条 exact 被丢）；静态优先重排 → 101 条全保留；2001 条 exact → 保留 2000。因 workerd 需 macOS 13.5、本机 13.0.1，未启动 HTTP runtime。
+- 内链 4（client-side-routing / astro-images / cloudflare-pages-env / vercel-custom-domain-ssl#redirect-loop），外链 8 唯一（docs×5、GitHub issue、docs PR、lab 固定 SHA）；4 篇老文已加差异化锚文本回链。
+- 校验：`npm run build` + `check-site.py` 49 页 / 2532 链接 / 385 锚点 / 0 error。博客改动未提交、未推送（等用户指令）。
+
+---
+
